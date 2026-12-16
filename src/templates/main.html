@@ -1,243 +1,437 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!--Bootstrap BI/CDN CSS-->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
-    <!--Bootstrap CDN JS-->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
-    <!--FA CDN-->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#111827">
     <title>PiInk</title>
-    <meta charset="utf-8";>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    
-    <nav class="navbar navbar-light m-2">
-        <div class="container-fluid">
-            <a class="navbar-brand mb-0" href=""><h2 style="color: #000000;">PiInk</h2></a>
-            <ul class="nav nav-pills">
-                <li class="nav-item">
-                    <a class="navbar-brand mb-0 btn btn-danger" href="https://twitter.com/XurTrack" type="button" data-bs-toggle="modal" data-bs-target="#powerModalCenter" style="color: #000000;">
-                        <i class="fa-sharp fa-solid fa-power-off fa-xl"></i>
-                    </a>
-                </li>
-            </ul>
-        </div>
-    </nav> 
-    <style>
-        /*accordion svg*/
-        .accordion-button::after {
-            background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMjQgMTQuMTg3di00LjM3NGMtMi4xNDgtLjc2Ni0yLjcyNi0uODAyLTMuMDI3LTEuNTI5LS4zMDMtLjcyOS4wODMtMS4xNjkgMS4wNTktMy4yMjNsLTMuMDkzLTMuMDkzYy0yLjAyNi45NjMtMi40ODggMS4zNjQtMy4yMjQgMS4wNTktLjcyNy0uMzAyLS43NjgtLjg4OS0xLjUyNy0zLjAyN2gtNC4zNzVjLS43NjQgMi4xNDQtLjggMi43MjUtMS41MjkgMy4wMjctLjc1Mi4zMTMtMS4yMDMtLjEtMy4yMjMtMS4wNTlsLTMuMDkzIDMuMDkzYy45NzcgMi4wNTUgMS4zNjIgMi40OTMgMS4wNTkgMy4yMjQtLjMwMi43MjctLjg4MS43NjQtMy4wMjcgMS41Mjh2NC4zNzVjMi4xMzkuNzYgMi43MjUuOCAzLjAyNyAxLjUyOC4zMDQuNzM0LS4wODEgMS4xNjctMS4wNTkgMy4yMjNsMy4wOTMgMy4wOTNjMS45OTktLjk1IDIuNDctMS4zNzMgMy4yMjMtMS4wNTkuNzI4LjMwMi43NjQuODggMS41MjkgMy4wMjdoNC4zNzRjLjc1OC0yLjEzMS43OTktMi43MjMgMS41MzctMy4wMzEuNzQ1LS4zMDggMS4xODYuMDk5IDMuMjE1IDEuMDYybDMuMDkzLTMuMDkzYy0uOTc1LTIuMDUtMS4zNjItMi40OTItMS4wNTktMy4yMjMuMy0uNzI2Ljg4LS43NjMgMy4wMjctMS41Mjh6bS00Ljg3NS43NjRjLS41NzcgMS4zOTQtLjA2OCAyLjQ1OC40ODggMy41NzhsLTEuMDg0IDEuMDg0Yy0xLjA5My0uNTQzLTIuMTYxLTEuMDc2LTMuNTczLS40OS0xLjM5Ni41ODEtMS43OSAxLjY5My0yLjE4OCAyLjg3N2gtMS41MzRjLS4zOTgtMS4xODUtLjc5MS0yLjI5Ny0yLjE4My0yLjg3NS0xLjQxOS0uNTg4LTIuNTA3LS4wNDUtMy41NzkuNDg4bC0xLjA4My0xLjA4NGMuNTU3LTEuMTE4IDEuMDY2LTIuMTguNDg3LTMuNTgtLjU3OS0xLjM5MS0xLjY5MS0xLjc4NC0yLjg3Ni0yLjE4MnYtMS41MzNjMS4xODUtLjM5OCAyLjI5Ny0uNzkxIDIuODc1LTIuMTg0LjU3OC0xLjM5NC4wNjgtMi40NTktLjQ4OC0zLjU3OWwxLjA4NC0xLjA4NGMxLjA4Mi41MzggMi4xNjIgMS4wNzcgMy41OC40ODggMS4zOTItLjU3NyAxLjc4NS0xLjY5IDIuMTgzLTIuODc1aDEuNTM0Yy4zOTggMS4xODUuNzkyIDIuMjk3IDIuMTg0IDIuODc1IDEuNDE5LjU4OCAyLjUwNi4wNDUgMy41NzktLjQ4OGwxLjA4NCAxLjA4NGMtLjU1NiAxLjEyMS0xLjA2NSAyLjE4Ny0uNDg4IDMuNTguNTc3IDEuMzkxIDEuNjg5IDEuNzg0IDIuODc1IDIuMTgzdjEuNTM0Yy0xLjE4OC4zOTgtMi4zMDIuNzkxLTIuODc3IDIuMTgzem0tNy4xMjUtNS45NTFjMS42NTQgMCAzIDEuMzQ2IDMgM3MtMS4zNDYgMy0zIDMtMy0xLjM0Ni0zLTMgMS4zNDYtMyAzLTN6bTAtMmMtMi43NjIgMC01IDIuMjM4LTUgNXMyLjIzOCA1IDUgNSA1LTIuMjM4IDUtNS0yLjIzOC01LTUtNXoiLz48L3N2Zz4=");
-            animation: rotateClockwise 5s 1;
-            transform: translateZ(0), scale(1.3);
-        }
-        @keyframes rotateClockwise{
-            0% {
-                transform: rotate(0deg);
-            }
-            20% {
-                transform: rotate(18deg);
-            }
-            40% {
-                transform: rotate(36deg);
-            }
-            60% {
-                transform: rotate(54deg);
-            }
-            80% {
-                transform: rotate(72deg);
-            }
-            100% {
-                transform: rotate(90deg);
-            }
-        }
-        .accordion-button:not(.collapsed)::after {
-            background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMjQgMTMuNjE2di0zLjIzMmMtMS42NTEtLjU4Ny0yLjY5My0uNzUyLTMuMjE5LTIuMDE5di0uMDAxYy0uNTI3LTEuMjcxLjEtMi4xMzQuODQ3LTMuNzA3bC0yLjI4NS0yLjI4NWMtMS41NjEuNzQyLTIuNDMzIDEuMzc1LTMuNzA3Ljg0N2gtLjAwMWMtMS4yNjktLjUyNi0xLjQzNS0xLjU3Ni0yLjAxOS0zLjIxOWgtMy4yMzJjLS41ODIgMS42MzUtLjc0OSAyLjY5Mi0yLjAxOSAzLjIxOWgtLjAwMWMtMS4yNzEuNTI4LTIuMTMyLS4wOTgtMy43MDctLjg0N2wtMi4yODUgMi4yODVjLjc0NSAxLjU2OCAxLjM3NSAyLjQzNC44NDcgMy43MDctLjUyNyAxLjI3MS0xLjU4NCAxLjQzOC0zLjIxOSAyLjAydjMuMjMyYzEuNjMyLjU4IDIuNjkyLjc0OSAzLjIxOSAyLjAxOS41MyAxLjI4Mi0uMTE0IDIuMTY2LS44NDcgMy43MDdsMi4yODUgMi4yODZjMS41NjItLjc0MyAyLjQzNC0xLjM3NSAzLjcwNy0uODQ3aC4wMDFjMS4yNy41MjYgMS40MzYgMS41NzkgMi4wMTkgMy4yMTloMy4yMzJjLjU4Mi0xLjYzNi43NDktMi42OSAyLjAyNy0zLjIyMmguMDAxYzEuMjYyLS41MjQgMi4xMi4xMDEgMy42OTguODUxbDIuMjg1LTIuMjg2Yy0uNzQzLTEuNTYzLTEuMzc1LTIuNDMzLS44NDgtMy43MDYuNTI3LTEuMjcxIDEuNTg4LTEuNDQgMy4yMjEtMi4wMjF6bS0xMiAzLjM4NGMtMi43NjIgMC01LTIuMjM5LTUtNXMyLjIzOC01IDUtNSA1IDIuMjM5IDUgNS0yLjIzOCA1LTUgNXptMy01YzAgMS42NTQtMS4zNDYgMy0zIDNzLTMtMS4zNDYtMy0zIDEuMzQ2LTMgMy0zIDMgMS4zNDYgMyAzeiIvPjwvc3ZnPg==");
-        }
-        html {
-            overflow: scroll;
-            overflow-x: hidden;
-        }
-        ::-webkit-scrollbar {
-            width: 0;
-            background: transparent;
-        }
-    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <br>
-    {% block content %}
-    <div class="container">
-        {% for message in get_flashed_messages() %}
-        <div class="alert alert-danger ">
-            <button type="button" class="close" data-bs-dismiss="alert">&times;</button>
-            <b style="color: #000000;">{{ message }}</b>
-        </div>
-        {% endfor %}
+    <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <symbol id="i-frame" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+            <circle cx="8.5" cy="9.5" r="1.5"></circle>
+            <path d="m21 15-5-5L5 20"></path>
+        </symbol>
+        <symbol id="i-image" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+            <circle cx="8.5" cy="9.5" r="1.5"></circle>
+            <path d="m21 15-5-5L5 20"></path>
+        </symbol>
+        <symbol id="i-slideshow" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+            <path d="m10 9 5 3-5 3z"></path>
+        </symbol>
+        <symbol id="i-settings" viewBox="0 0 24 24">
+            <path d="M4 21v-7"></path>
+            <path d="M4 10V3"></path>
+            <path d="M12 21v-9"></path>
+            <path d="M12 8V3"></path>
+            <path d="M20 21v-5"></path>
+            <path d="M20 12V3"></path>
+            <path d="M2 14h4"></path>
+            <path d="M10 8h4"></path>
+            <path d="M18 16h4"></path>
+        </symbol>
+        <symbol id="i-power" viewBox="0 0 24 24">
+            <path d="M12 2v10"></path>
+            <path d="M18.4 6.6a9 9 0 1 1-12.77.04"></path>
+        </symbol>
+        <symbol id="i-upload" viewBox="0 0 24 24">
+            <path d="M12 16V4"></path>
+            <path d="m7 9 5-5 5 5"></path>
+            <path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"></path>
+        </symbol>
+        <symbol id="i-link" viewBox="0 0 24 24">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+        </symbol>
+        <symbol id="i-rotate-ccw" viewBox="0 0 24 24">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+            <path d="M3 3v5h5"></path>
+        </symbol>
+        <symbol id="i-rotate-cw" viewBox="0 0 24 24">
+            <path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path>
+            <path d="M21 3v5h-5"></path>
+        </symbol>
+        <symbol id="i-crop" viewBox="0 0 24 24">
+            <path d="M6 2v14a2 2 0 0 0 2 2h14"></path>
+            <path d="M18 22V8a2 2 0 0 0-2-2H2"></path>
+        </symbol>
+        <symbol id="i-edit" viewBox="0 0 24 24">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+        </symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24">
+            <path d="M3 6h18"></path>
+            <path d="M8 6V4h8v2"></path>
+            <path d="M19 6l-1 14H6L5 6"></path>
+            <path d="M10 11v6"></path>
+            <path d="M14 11v6"></path>
+        </symbol>
+        <symbol id="i-monitor" viewBox="0 0 24 24">
+            <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+            <path d="M8 21h8"></path>
+            <path d="M12 17v4"></path>
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24">
+            <path d="M12 5v14"></path>
+            <path d="M5 12h14"></path>
+        </symbol>
+        <symbol id="i-up" viewBox="0 0 24 24">
+            <path d="m18 15-6-6-6 6"></path>
+        </symbol>
+        <symbol id="i-down" viewBox="0 0 24 24">
+            <path d="m6 9 6 6 6-6"></path>
+        </symbol>
+        <symbol id="i-close" viewBox="0 0 24 24">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+        </symbol>
+        <symbol id="i-play" viewBox="0 0 24 24">
+            <path d="m7 4 13 8-13 8z"></path>
+        </symbol>
+        <symbol id="i-stop" viewBox="0 0 24 24">
+            <rect x="6" y="6" width="12" height="12" rx="1"></rect>
+        </symbol>
+        <symbol id="i-refresh" viewBox="0 0 24 24">
+            <path d="M21 12a9 9 0 0 1-9 9 9 9 0 0 1-6.4-2.6L3 16"></path>
+            <path d="M3 21v-5h5"></path>
+            <path d="M3 12a9 9 0 0 1 9-9 9 9 0 0 1 6.4 2.6L21 8"></path>
+            <path d="M21 3v5h-5"></path>
+        </symbol>
+        <symbol id="i-info" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 16v-4"></path>
+            <path d="M12 8h.01"></path>
+        </symbol>
+        <symbol id="i-next" viewBox="0 0 24 24">
+            <path d="m5 4 10 8-10 8z"></path>
+            <path d="M19 5v14"></path>
+        </symbol>
+    </svg>
 
-        {% block page_content %}{% endblock %}
+    <div class="topbar">
+        <header class="app-header">
+            <div class="header-inner">
+                <a class="brand" href="/" aria-label="PiInk home">
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg class="icon"><use href="#i-frame"></use></svg>
+                    </span>
+                    <span class="brand-text">
+                        <strong>PiInk</strong>
+                        <small id="device-summary">Loading display info...</small>
+                    </span>
+                </a>
+                <div class="header-actions">
+                    <span id="slideshow-pill" class="pill hidden" title="Slideshow active">
+                        <span class="pulse" aria-hidden="true"></span>
+                        <span id="slideshow-pill-text">Slideshow</span>
+                    </span>
+                    <button id="power-open-btn" class="icon-btn" type="button" aria-label="Power options" title="Power options">
+                        <svg class="icon"><use href="#i-power"></use></svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+        <nav class="tabs" role="tablist" aria-label="PiInk sections">
+            <button class="tab is-active" type="button" data-tab="library" role="tab" aria-selected="true">
+                <svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg>
+                Library
+            </button>
+            <button class="tab" type="button" data-tab="reels" role="tab" aria-selected="false">
+                <svg class="icon" aria-hidden="true"><use href="#i-slideshow"></use></svg>
+                Slideshow
+            </button>
+            <button class="tab" type="button" data-tab="settings" role="tab" aria-selected="false">
+                <svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg>
+                Settings
+            </button>
+        </nav>
     </div>
-    {% endblock %}
-    <h1 class="d-flex justify-content-center align-items-center"><u>Controls</u></h1>
-    <div class="d-flex justify-content-center" style="padding-left: 10%;padding-right: 10%; padding-bottom: 10%;" id="controlDiv">   
-        <form method="post" enctype=multipart/form-data>
-            <br>
-            <div class="vh-1 d-flex justify-content-center align-items-center">
-                <div class="panel-body" style="border: 2px solid;border-radius: 15px;padding: 10px;">
-                    <h2 class="d-flex justify-content-center">
-                        Upload An Image
-                    </h2>
-                    <br>
-                    <div class="mb-3" style="width: 85%;padding-left: 15%;">
-                        <label for="fileUpload" class="form-label">
-                            <h4>
-                                <i class="bi bi-file-earmark-image-fill"></i>
-                                Upload Image File
-                            </h4>
-                        </label>
-                        <input class="form-control" type="file" name="file" id="fileUpload">
+
+    <main class="app-main">
+        <section id="panel-library" class="tab-panel is-active" data-panel="library" role="tabpanel">
+            <div class="section-heading">
+                <div>
+                    <h2>Image library</h2>
+                    <p class="muted" id="library-count">Loading library...</p>
+                </div>
+            </div>
+
+            <div class="card add-card">
+                <div class="add-grid">
+                    <label class="dropzone" id="dropzone" for="file-input" tabindex="0">
+                        <input id="file-input" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+                        <span class="dropzone-icon" aria-hidden="true">
+                            <svg class="icon"><use href="#i-upload"></use></svg>
+                        </span>
+                        <span class="dropzone-title">Add images</span>
+                        <span class="dropzone-hint">Tap to choose or drop files here</span>
+                    </label>
+                    <form class="url-form" id="url-form">
+                        <label class="field-label" for="url-input">Add from URL</label>
+                        <div class="input-row">
+                            <input id="url-input" type="url" inputmode="url" placeholder="https://example.com/photo.jpg" autocomplete="off">
+                            <button class="btn secondary" id="url-add-btn" type="submit">
+                                <svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg>
+                                Add
+                            </button>
+                        </div>
+                        <p class="hint">PNG, JPG or WEBP. Images stay stored on PiInk and can be reused in slideshow reels.</p>
+                    </form>
+                </div>
+            </div>
+
+            <div id="library-grid" class="image-grid"></div>
+            <div id="library-empty" class="empty-state hidden">
+                <svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg>
+                <h3>Your library is empty</h3>
+                <p>Add images above, then crop or rotate them to fit your display.</p>
+            </div>
+        </section>
+
+        <section id="panel-reels" class="tab-panel" data-panel="reels" role="tabpanel">
+            <div class="section-heading">
+                <div>
+                    <h2>Slideshow reels</h2>
+                    <p class="muted">Group images into playlists and set how long each image stays on screen.</p>
+                </div>
+                <button id="new-reel-btn" class="btn primary" type="button">
+                    <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+                    New reel
+                </button>
+            </div>
+
+            <div class="reels-layout">
+                <aside class="card reel-list-card">
+                    <h3 class="card-title">Reels</h3>
+                    <div id="reel-list" class="reel-list"></div>
+                    <div id="reel-list-empty" class="empty-state compact hidden">
+                        <p>No reels yet.</p>
+                        <button class="btn secondary" id="new-reel-empty-btn" type="button">Create your first reel</button>
                     </div>
-                    <br>
-                    <div class="mb-3" style="width: 85%;padding-left: 15%;">
-                        <label for="imageLinkUpload" class="form-label">
-                            <h4>
-                                <i class="bi bi-link-45deg"></i>
-                                Upload Image Link
-                            </h4>
-                        </label>
-                        <input name="text" placeholder="Image url" id="imageLinkUpload" style="width:100%">
+                </aside>
+                <div id="reel-editor" class="card reel-editor"></div>
+            </div>
+        </section>
+
+        <section id="panel-settings" class="tab-panel" data-panel="settings" role="tabpanel">
+            <div class="section-heading">
+                <div>
+                    <h2>Frame settings</h2>
+                    <p class="muted">Configure how images are rendered on the E-Ink display.</p>
+                </div>
+            </div>
+
+            <div class="settings-grid">
+                <form id="settings-form" class="card settings-card">
+                    <h3 class="card-title">Display</h3>
+                    <fieldset class="fieldset">
+                        <legend>Orientation</legend>
+                        <div class="segmented" role="radiogroup" aria-label="Frame orientation">
+                            <label class="segment">
+                                <input type="radio" name="orientation" value="Horizontal">
+                                <span>Landscape</span>
+                            </label>
+                            <label class="segment">
+                                <input type="radio" name="orientation" value="Vertical">
+                                <span>Portrait</span>
+                            </label>
+                        </div>
+                        <p class="hint">Portrait rotates the image 90° before it is fitted to the display.</p>
+                    </fieldset>
+                    <label class="switch-row">
+                        <span>
+                            <strong>Preserve aspect ratio</strong>
+                            <small>Fit the whole image with a black border instead of stretching it.</small>
+                        </span>
+                        <input type="checkbox" id="adjust-ar-input" name="adjust_aspect_ratio">
+                        <span class="switch" aria-hidden="true"></span>
+                    </label>
+                    <div class="form-actions">
+                        <button class="btn primary" type="submit">Save settings</button>
                     </div>
-                    <br>
-                    <div class="mb-3 d-flex justify-content-center">
-                        <button style="width: 80%;" id="icon" type="submit" name="submit" value="Upload Image" class="btn btn-primary"> 
-                        <i class="bi bi-upload"></i>
-                            &nbsp;Upload Image To PiInk   
+                </form>
+
+                <div class="card settings-card">
+                    <h3 class="card-title">Display controls</h3>
+                    <div class="control-list">
+                        <button id="display-next-btn" class="btn secondary" type="button">
+                            <svg class="icon" aria-hidden="true"><use href="#i-next"></use></svg>
+                            Show next image
                         </button>
-                    </div> 
-                    <br>
-                    <div class="accordion" id="settings-accordion">
-                        <div class="accordion-item">
-                            <h2 class="accordion-header" id="settingsAccordion" >
-                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne" style="background-color: #FFFFFF;">
-                                    <b style="color:#000000">PiInk Settings</b>
-                                </button>
-                            </h2>
-                            <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="settings-accordion" data-bs-parent="#settings-accordion">
-                                <div class="accordion-body">
-                                    <div class="panel-body">
-                                        <div class="row">
-                                            <div class="col">
-                                                <table class="table table-sm table-borderless" style="width: 100%;">
-                                                    <tr>
-                                                        <th>PiInk Orientation</th>
-                                                        <th>General</th>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>
-                                                            <input class="form-check-input" type="radio" id="frame_orientation_vertical" name="frame_orientation" value="Vertical Orientation" {{ verticalOrientationRadioCheck }}>
-                                                            <label class="form-check-label" for="frame_orientation_vertical">
-                                                                Portrait
-                                                            </label>
-                                                        </td>
-                                                        <td>
-                                                            <div class="form-check form-switch">
-                                                                <input class="form-check-input" type="checkbox" role="switch" id="preserveARSwitch" name="adjust_ar" value="true" {{ arSwitchCheck }}>
-                                                                <label class="form-check-label" for="preserveARSwitch">Adjust Aspect Ratio</label>
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>
-                                                            <input class="form-check-input" type="radio" id="frame_orientation_horizontal" name="frame_orientation" value="Horizontal Orientation" {{ horizontalOrientationRadioCheck }}>
-                                                            <label class="form-check-label" for="frame_orientation_horizontal">
-                                                                Landscape
-                                                            </label>
-                                                        </td>
-                                                        <td>
-                                                            <div class="d-flex align-items-center">
-                                                                <button type="submit" name="submit" value="rotateImage" id="rotateButton" class="btn btn-primary" style="width: 100%;">
-                                                                    <i class="bi bi-arrow-clockwise"></i>
-                                                                    &nbsp;Rotate Image
-                                                                </button>
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-
-                                                        <td>
-                                                            
-                                                        </td>
-                                                        <td>
-                                                            <div class="d-flex align-items-center">
-                                                                <button type="submit" name="submit" value="clearGhost" id="ghostButton" class="btn btn-primary" style="width: 100%;">
-                                                                    Clear Ghosting
-                                                                </button>
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                </table>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <br>
-                                    <div class="mb-3 d-flex justify-content-center">
-                                        <input style="width: 80%;" type="submit" name="submit" value="Save Settings" class="btn btn-primary"></input>
-                                    </div> 
-                                </div>
-                            </div>
-                        </div>
+                        <button id="clear-ghost-btn" class="btn secondary" type="button">
+                            <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+                            Clear ghosting
+                        </button>
+                        <button id="show-info-btn" class="btn secondary" type="button">
+                            <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+                            Show info screen
+                        </button>
                     </div>
+                    <div class="device-info" id="device-info"></div>
                 </div>
             </div>
-        </form>
-    </div>
-    <form method="post" enctype=multipart/form-data>
-        <div class="modal fade" id="powerModalCenter" tabindex="-1" role="dialog" aria-labelledby="powerModalCenterTitle" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h3 class="modal-title" id="powerModalLongTitle" >
-                            PiInk Power Options
-                        </h3>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="border: #000000 3px solid;border-radius: 25px;padding-right: 10%;"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="container-fluid">
-                            <div class="row">
-                                <table>
-                                    <tr>
-                                        <th style="padding: 10px;">
-                                            <input class="btn" type="submit" name="submit" value="Reboot" style="width: 100%;background-color: #ffba00;font-weight: bold;"></input>
-                                        </th>
-                                    </tr>
-                                    <tr>
-                                    <td style="padding: 10px;">
-                                        <input class="btn" type="submit" name="submit" value="Shutdown" style="width: 100%;background-color:#ED4F32;font-weight: bold;"></input>
-                                    </td>
-                                    </tr>
-                                </table>    
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </from>
-    <br><br><br><br>
-</body>
-<script>
+        </section>
+    </main>
 
-    // Stop the form resubmission on page refresh
-    if (window.history.replaceState) {
-        window.history.replaceState( null, null, window.location.href );
-    }
-    
-</script>
-<div style="position:fixed;width: 100%;bottom: 0;left: 0;right: 0;">
-    <footer class="bg-dark text-center text-white">
-        <div class="text-center p-3">
-            <a href="https://github.com/tlstommy/PiInk" style="color: #FFFFFF;"><i class="bi bi-github fa-2xl"></i></a>
-        </div>
+    <footer class="app-footer">
+        <a href="https://github.com/tlstommy/PiInk" target="_blank" rel="noopener">PiInk on GitHub</a>
     </footer>
-</div>
+
+    <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+    <div id="crop-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="crop-title" aria-hidden="true">
+        <div class="modal-backdrop" data-close-modal="crop-modal"></div>
+        <div class="modal-card crop-card">
+            <div class="modal-header">
+                <div>
+                    <h3 id="crop-title">Crop image</h3>
+                    <p class="muted" id="crop-image-name"></p>
+                </div>
+                <button class="icon-btn" type="button" data-close-modal="crop-modal" aria-label="Close crop dialog">
+                    <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+                </button>
+            </div>
+            <div class="crop-toolbar">
+                <div class="button-group">
+                    <button id="crop-full-btn" class="btn subtle" type="button">Full image</button>
+                    <button id="crop-fit-btn" class="btn subtle" type="button">Fit current orientation</button>
+                    <button id="crop-landscape-btn" class="btn subtle" type="button">Landscape</button>
+                    <button id="crop-portrait-btn" class="btn subtle" type="button">Portrait</button>
+                </div>
+                <span id="crop-readout" class="muted"></span>
+            </div>
+            <div class="crop-viewport">
+                <div id="crop-stage" class="crop-stage">
+                    <img id="crop-image" alt="Image to crop" draggable="false">
+                    <div id="crop-box" class="crop-box">
+                        <span data-handle="nw"></span>
+                        <span data-handle="n"></span>
+                        <span data-handle="ne"></span>
+                        <span data-handle="e"></span>
+                        <span data-handle="se"></span>
+                        <span data-handle="s"></span>
+                        <span data-handle="sw"></span>
+                        <span data-handle="w"></span>
+                    </div>
+                </div>
+            </div>
+            <p class="hint crop-hint">Drag the box or its handles to choose the area to keep. You can also drag on the image to draw a new crop.</p>
+            <div class="modal-actions">
+                <button class="btn ghost" type="button" data-close-modal="crop-modal">Cancel</button>
+                <button id="crop-apply-btn" class="btn primary" type="button">Apply crop</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="edit-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="edit-title" aria-hidden="true">
+        <div class="modal-backdrop" data-close-modal="edit-modal"></div>
+        <div class="modal-card modal-small">
+            <div class="modal-header">
+                <div>
+                    <h3 id="edit-title">Edit image</h3>
+                    <p class="muted" id="edit-image-subtitle"></p>
+                </div>
+                <button class="icon-btn" type="button" data-close-modal="edit-modal" aria-label="Close edit dialog">
+                    <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+                </button>
+            </div>
+            <form id="edit-form">
+                <div class="field">
+                    <label for="edit-name-input">Image name</label>
+                    <input id="edit-name-input" type="text" maxlength="120" autocomplete="off">
+                </div>
+                <div class="field">
+                    <label for="edit-file-input">Replace image file (optional)</label>
+                    <input id="edit-file-input" type="file" accept="image/png,image/jpeg,image/webp">
+                    <p class="hint">The replacement keeps the image in any reels it belongs to.</p>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn ghost" type="button" data-close-modal="edit-modal">Cancel</button>
+                    <button id="edit-submit-btn" class="btn primary" type="submit">Save changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="reel-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="reel-title" aria-hidden="true">
+        <div class="modal-backdrop" data-close-modal="reel-modal"></div>
+        <div class="modal-card modal-small">
+            <div class="modal-header">
+                <div>
+                    <h3 id="reel-title">New reel</h3>
+                    <p class="muted">Create a slideshow playlist from your library.</p>
+                </div>
+                <button class="icon-btn" type="button" data-close-modal="reel-modal" aria-label="Close new reel dialog">
+                    <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+                </button>
+            </div>
+            <form id="reel-create-form">
+                <div class="field">
+                    <label for="new-reel-name">Reel name</label>
+                    <input id="new-reel-name" type="text" maxlength="120" autocomplete="off">
+                </div>
+                <div class="field">
+                    <label for="new-reel-interval">Interval (seconds)</label>
+                    <input id="new-reel-interval" type="number" min="1" step="1" value="60">
+                    <p class="hint">How long each image stays on the display before advancing.</p>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn ghost" type="button" data-close-modal="reel-modal">Cancel</button>
+                    <button id="reel-create-btn" class="btn primary" type="submit">Create reel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="power-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="power-title" aria-hidden="true">
+        <div class="modal-backdrop" data-close-modal="power-modal"></div>
+        <div class="modal-card modal-small">
+            <div class="modal-header">
+                <div>
+                    <h3 id="power-title">Power options</h3>
+                    <p class="muted">Control the Raspberry Pi running PiInk.</p>
+                </div>
+                <button class="icon-btn" type="button" data-close-modal="power-modal" aria-label="Close power dialog">
+                    <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+                </button>
+            </div>
+            <div class="power-options">
+                <button class="btn secondary" type="button" data-power="reboot">
+                    <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+                    Reboot
+                </button>
+                <button class="btn danger" type="button" data-power="shutdown">
+                    <svg class="icon" aria-hidden="true"><use href="#i-power"></use></svg>
+                    Shutdown
+                </button>
+            </div>
+            <p class="hint">PiInk will stop responding until the Pi is started again.</p>
+        </div>
+    </div>
+
+    <div id="confirm-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title" aria-hidden="true">
+        <div class="modal-backdrop" data-close-modal="confirm-modal"></div>
+        <div class="modal-card modal-small">
+            <div class="modal-header">
+                <h3 id="confirm-title">Confirm</h3>
+                <button class="icon-btn" type="button" data-close-modal="confirm-modal" aria-label="Close dialog">
+                    <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+                </button>
+            </div>
+            <p id="confirm-message" class="confirm-message"></p>
+            <div class="modal-actions">
+                <button class="btn ghost" type="button" data-close-modal="confirm-modal">Cancel</button>
+                <button id="confirm-ok-btn" class="btn danger" type="button">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script id="initial-state" type="application/json">{{ initial_state|tojson }}</script>
+    <script id="initial-flashes" type="application/json">{{ get_flashed_messages()|tojson }}</script>
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>

@@ -6,7 +6,9 @@
 ### An open-source, low-power, digital picture frame that gives images a natural, paper-like, aesthetic.
 
 **Features:**
-- **Web UI**: A built-in interface to control PiInk and upload images over the network.
+- **Mobile-Friendly Web UI**: A responsive, touch-friendly interface to manage PiInk over the network.
+- **Image Library**: Upload images by file or URL, then rename, replace, rotate and crop them for the display.
+- **Slideshow Reels**: Build multiple playlists from your library, reorder images and set an adjustable interval for each reel.
 - **Low Power**: The E-Ink display only needs power to change images, allowing pictures to persist on the frame.
 - **Natural Aesthetic**: No backlight and the unique E-Ink technology make images look as if they are printed onto paper.
 - **Open Source**: PiInk is under the MIT License, so modify it as you see fit!
@@ -45,8 +47,12 @@ Upon reboot, the PiInk program will start and be accessible on the web at the Ra
 
 
 
-### Uploading an image
-Use the WebUI to upload an image to the PiInk via a file upload or an image link.
+### Managing your image library
+Use the **Library** tab to add images by file upload, drag-and-drop, or an image link. Each image is saved in the library on the PiInk. From an image card you can display it, rotate it left or right, crop it with the interactive cropper (including presets for the display aspect ratio), rename it, or replace the file. Deleting an image also removes it from any reels.
+
+### Slideshow reels
+Use the **Slideshow** tab to create reels from library images. Each reel can have its own name and interval (in seconds), and images can be added, removed, and reordered. Tap **Start slideshow** to make a reel active; PiInk will advance through its images at the configured interval. You can stop the slideshow or advance to the next image at any time.
+
 **If you ever are unable to access the WebUI, press the `A` button on the back of the PiInk and an info screen will pop up.**
 
 ### Uploading an image via cURL

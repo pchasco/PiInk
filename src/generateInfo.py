@@ -1,5 +1,5 @@
 #generate info for piink frame
-import qrcode,socket,os
+import socket,os
 from PIL import ImageDraw,ImageFont,Image 
 
 class infoGen:
@@ -15,13 +15,19 @@ class infoGen:
         return self.get_ip_address()
         #return socket.gethostbyname(socket.gethostname() + ".local")
     def get_ip_address(self):
-        ip_address = ''
         s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-        s.connect(("8.8.8.8",80))
-        ip_address = s.getsockname()[0]
-        s.close()
-        return ip_address
+        try:
+            s.connect(("8.8.8.8", 80))
+            return s.getsockname()[0]
+        except Exception:
+            try:
+                return socket.gethostbyname(socket.gethostname())
+            except Exception:
+                return "127.0.0.1"
+        finally:
+            s.close()
     def generateQR(self,qrData):
+        import qrcode
         print(qrData)
 
         qrSize = 10
@@ -33,33 +39,64 @@ class infoGen:
         qr.add_data(qrData)
         qr.make(fit=True)
         img = qr.make_image(fill_color="black", back_color="white")
+        pixel_size = getattr(img, "pixel_size", None)
+        if hasattr(img, "get_image"):
+            img = img.get_image()
+        if pixel_size is not None:
+            try:
+                img.pixel_size = pixel_size
+            except Exception:
+                pass
         self.urlQR = img
         self.buildImage()
     def deleteImage(self):
-        os.system("sudo rm ../img/*")
+        script_directory = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        image_path = os.path.join(script_directory, "img", "infoImage.png")
+        try:
+            if os.path.exists(image_path):
+                os.remove(image_path)
+        except OSError:
+            pass
+
+    def loadFont(self, size):
+        candidates = [
+            "FreeSans.ttf",
+            "/usr/share/fonts/truetype/freefont/FreeSans.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+        ]
+        for candidate in candidates:
+            try:
+                return ImageFont.truetype(candidate, size)
+            except OSError:
+                continue
+        try:
+            return ImageFont.load_default(size=size)
+        except TypeError:
+            return ImageFont.load_default()
 
     #build info image for the frame    
     def buildImage(self):
-        fontFile = "FreeSans.ttf"
-        print(fontFile)
         infoImage = Image.new(mode="RGB", size=(self.frameWidth, self.frameHeight),color=(255,255,255))
-        titleFont = ImageFont.truetype(fontFile, int(self.urlQR.pixel_size/3))
-        subTitleFont = ImageFont.truetype(fontFile, int(self.urlQR.pixel_size/6))
-        ipFont = ImageFont.truetype(fontFile, int(self.urlQR.pixel_size/7))
-        font = ImageFont.truetype(fontFile, int(self.urlQR.pixel_size/9))
+        titleFont = self.loadFont(max(1, int(self.urlQR.pixel_size/3)))
+        subTitleFont = self.loadFont(max(1, int(self.urlQR.pixel_size/6)))
+        ipFont = self.loadFont(max(1, int(self.urlQR.pixel_size/7)))
+        font = self.loadFont(max(1, int(self.urlQR.pixel_size/9)))
         infoImage.paste(self.urlQR,(0,0))
 
+        titleSize = int(getattr(titleFont, "size", max(1, int(self.urlQR.pixel_size/3))))
+        subSize = int(getattr(subTitleFont, "size", max(1, int(self.urlQR.pixel_size/6))))
         imageDraw = ImageDraw.Draw(infoImage)
-        imageDraw.text((self.urlQR.pixel_size + int(titleFont.size),0),"PiInk",fill=(0,0,0),font=titleFont)
-        imageDraw.line([(self.urlQR.pixel_size+int(titleFont.size)-int(titleFont.size/2),titleFont.size+3),(self.urlQR.pixel_size*2 + int(titleFont.size)+int(titleFont.size/2),titleFont.size+3)],fill=(0,0,0),width=5)
+        imageDraw.text((self.urlQR.pixel_size + titleSize,0),"PiInk",fill=(0,0,0),font=titleFont)
+        imageDraw.line([(self.urlQR.pixel_size+titleSize-int(titleSize/2),titleSize+3),(self.urlQR.pixel_size*2 + titleSize+int(titleSize/2),titleSize+3)],fill=(0,0,0),width=5)
         
-        imageDraw.text((self.urlQR.pixel_size+int(titleFont.size)-int(titleFont.size/2),titleFont.size+10),f"[IP]   {self.frameIP}",fill=(0,0,0),font=ipFont)
+        imageDraw.text((self.urlQR.pixel_size+titleSize-int(titleSize/2),titleSize+10),f"[IP]   {self.frameIP}",fill=(0,0,0),font=ipFont)
 
-        lineYPadding = (subTitleFont.size*3)+int(subTitleFont.size/3)
-        imageDraw.text((self.urlQR.pixel_size+int(titleFont.size)-int(titleFont.size/2),lineYPadding),f"[WEB]  {self.hostname}.local",fill=(0,0,0),font=ipFont)
+        lineYPadding = (subSize*3)+int(subSize/3)
+        imageDraw.text((self.urlQR.pixel_size+titleSize-int(titleSize/2),lineYPadding),f"[WEB]  {self.hostname}.local",fill=(0,0,0),font=ipFont)
         imageDraw.line([
-        (self.urlQR.pixel_size+int(titleFont.size)-int(titleFont.size/2),(subTitleFont.size*3)+int(subTitleFont.size/2)+(subTitleFont.size*1)),
-        (self.urlQR.pixel_size*2 + int(titleFont.size)+int(titleFont.size/2),(subTitleFont.size*3)+int(subTitleFont.size/2)+(subTitleFont.size*1))],fill=(0,0,0),width=5)
+        (self.urlQR.pixel_size+titleSize-int(titleSize/2),(subSize*3)+int(subSize/2)+(subSize*1)),
+        (self.urlQR.pixel_size*2 + titleSize+int(titleSize/2),(subSize*3)+int(subSize/2)+(subSize*1))],fill=(0,0,0),width=5)
         
 
 
@@ -82,7 +119,9 @@ class infoGen:
         print(self.urlQR.pixel_size)
         print( os.getcwd())
         script_directory = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        image_path = os.path.join(script_directory, "img/infoImage.png")
+        image_directory = os.path.join(script_directory, "img")
+        os.makedirs(image_directory, exist_ok=True)
+        image_path = os.path.join(image_directory, "infoImage.png")
         print(image_path)
         #infoImage.show()
         infoImage.save(image_path)
