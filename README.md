@@ -9,6 +9,9 @@
 - **Mobile-Friendly Web UI**: A responsive, touch-friendly interface to manage PiInk over the network.
 - **Image Library**: Upload images by file or URL, then rename, replace, rotate and crop them for the display.
 - **Slideshow Reels**: Build multiple playlists from your library, reorder images and set an adjustable interval for each reel.
+- **Display Controls**: Set orientation and aspect-ratio handling, advance images, clear ghosting, show an info screen, and reboot or shut down from the WebUI.
+- **Self-Contained UI**: Responsive CSS and JavaScript are served locally, so the WebUI works on your local network without CDN access.
+- **Test Without Hardware**: Falls back to a mock display when E-Ink hardware or GPIO is unavailable.
 - **Low Power**: The E-Ink display only needs power to change images, allowing pictures to persist on the frame.
 - **Natural Aesthetic**: No backlight and the unique E-Ink technology make images look as if they are printed onto paper.
 - **Open Source**: PiInk is under the MIT License, so modify it as you see fit!
@@ -17,6 +20,12 @@
 * [Overview](#piink---a-raspberry-pi-powered-e-ink-picture-frame)
 * [Installation](#installation)
 * [WebUI & PiInk Buttons](#webui--piink-buttons)
+   * [Managing Your Image Library](#managing-your-image-library)
+   * [Slideshow Reels](#slideshow-reels)
+   * [Settings & Display Controls](#settings--display-controls)
+   * [Command Line Uploads](#command-line-uploads)
+   * [PiInk Buttons](#piink-buttons)
+* [Running Without E-Ink Hardware](#running-without-e-ink-hardware)
 * [Parts List](#parts-list)
    * [E-Ink Display](#e-ink-display)
    * [3D Printed Stand](#3d-printed-stand)
@@ -43,36 +52,76 @@ Upon reboot, the PiInk program will start and be accessible on the web at the Ra
 
 **The PiInk can be controlled via the WebUI which can be found at the Raspberry Pi's IP address or at `piink.local`**
 
-![webui](https://github.com/tlstommy/PiInk/assets/36305669/e0531d93-8249-4087-9238-81d80839c5b8)
+| Image Library | Slideshow Reels |
+| :---: | :---: |
+| ![PiInk image library](library_screenshot.png) | ![PiInk slideshow reels](slideshow_screenshot.png) |
 
 
 
 ### Managing your image library
-Use the **Library** tab to add images by file upload, drag-and-drop, or an image link. Each image is saved in the library on the PiInk. From an image card you can display it, rotate it left or right, crop it with the interactive cropper (including presets for the display aspect ratio), rename it, or replace the file. Deleting an image also removes it from any reels.
+Use the **Library** tab to add and edit images stored on the PiInk. Images are kept in the `img/` folder and library/reel state is saved in `config/library.json`, so your library survives restarts.
+
+- **Add images**: tap the upload area to choose files or drag-and-drop PNG, JPG, JPEG or WEBP files (multiple files supported), or add an image directly from a URL.
+- **Display**: send any library image to the E-Ink frame; the active image is marked **On display**.
+- **Rotate and crop**: rotate images 90° left or right, or use the interactive cropper. Crop presets include **Full image**, **Fit current orientation**, **Landscape**, and **Portrait** so you can match the display aspect ratio.
+- **Update**: rename an image or replace its file while keeping its library ID and membership in existing reels.
+- **Remove**: delete an image from the library and all reels. The E-Ink frame keeps showing its last displayed image until another image is sent.
 
 ### Slideshow reels
-Use the **Slideshow** tab to create reels from library images. Each reel can have its own name and interval (in seconds), and images can be added, removed, and reordered. Tap **Start slideshow** to make a reel active; PiInk will advance through its images at the configured interval. You can stop the slideshow or advance to the next image at any time.
+Use the **Slideshow** tab to turn your library into slideshows. You can create multiple reels, each with its own name, image list and interval.
+
+- Set an interval in seconds or use the quick presets (`30s`, `1m`, `5m`, `15m`, `1h`).
+- Add images from the library, remove them, and reorder them with the up/down controls.
+- Tap **Start slideshow** to activate a reel. PiInk advances through its images automatically at the configured interval and remembers the active reel and current image across restarts.
+- Tap **Stop slideshow** to stop advancing, or **Next image** to advance immediately.
+- E-Ink refreshes take several seconds, so choose an interval longer than a single refresh (typically 15–30 seconds or more).
 
 **If you ever are unable to access the WebUI, press the `A` button on the back of the PiInk and an info screen will pop up.**
 
-### Uploading an image via cURL
-Images can be uploaded to the frame over the command line by using cURL.
+### Settings & Display Controls
+In the **Settings** tab you can configure how images are prepared for the display:
 
-Here is an example command: `curl -X POST -F file=@image.png piink.local`
+- **Orientation**: choose **Landscape** or **Portrait**; portrait rotates the image 90° before fitting it to the display.
+- **Preserve aspect ratio**: fit the whole image with a black border instead of stretching it to the display resolution.
+- **Display controls**: **Show next image**, **Clear ghosting** (scrubs the display and restores the current image), and **Show info screen**.
+- **Power**: open the power button in the top right to reboot or shut down the Raspberry Pi.
 
-### Settings
-In the PiInk Settings, set options for the PiInk such as orientation or automatic image adjustment. Reboot or shut down PiInk from the power button in the top right.
+Settings are stored in `config/settings.json`, and library/reel data is stored in `config/library.json`.
 
-There is a button labeled `Clear Ghosting` that can be pressed to cause the display to "scrub" the image to fix image ghosting issues.
+### Command Line Uploads
+Images can be uploaded from the command line with cURL. The image is added to the library and sent to the display immediately:
+
+```bash
+curl -X POST -F file=@image.png piink.local
+```
+
+The WebUI uses local JSON endpoints under `/api/` for library, reels, settings, display controls and power actions. For example, `POST /api/images` accepts a multipart `file` upload or JSON `{"url": "https://example.com/photo.jpg"}`.
 
 ### PiInk Buttons
 Located on the backside of the PiInk's display are four buttons: A, B, C, and D. Each of these buttons is designed to execute a specific operation on the PiInk. Refer to the table below for the function associated with each button:
 | Button | Function |
 | :---: |:---|
 | `A` | Display the PiInk info screen |
-| `B` | Rotate the current image clockwise |
-| `C` | Rotate the current image counterclockwise |
+| `B` | Rotate the current library image clockwise and display it |
+| `C` | Rotate the current library image counterclockwise and display it |
 | `D` | Reboot the PiInk |
+
+
+# Running Without E-Ink Hardware
+
+PiInk automatically falls back to a mock 800×480 display when the `inky` library or `RPi.GPIO` is unavailable. This lets you run and test the full WebUI, image library, cropping/rotation, reels, slideshow scheduler and info screen on a normal computer. Display actions update the mock display instead of E-Ink hardware, and reboot/shutdown actions are simulated unless `PIINK_FORCE_POWER=1`.
+
+After installing the Python dependencies from `config/requirements.txt`, start the server locally on a non-privileged port:
+
+```bash
+PIINK_HOST=127.0.0.1 PIINK_PORT=8000 python3 src/webserver.py
+```
+
+Useful environment variables:
+- `PIINK_HOST` / `PIINK_PORT`: server bind address and port (defaults: `0.0.0.0` and `80`, which requires root)
+- `PIINK_WIDTH` / `PIINK_HEIGHT`: mock display resolution (defaults: `800` × `480`)
+- `PIINK_DISABLE_SCHEDULER=1`: disables the background slideshow thread
+- `PIINK_FORCE_POWER=1`: allows simulated power actions to execute the real reboot/shutdown command
 
 
 # Parts List
